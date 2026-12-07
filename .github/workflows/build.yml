@@ -15,7 +15,8 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Configure
-      run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-static -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
+      shell: pwsh
+      run: cmake -B build -S . "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
     - name: Build
       run: cmake --build build --config ${{ env.BUILD_TYPE }}
     - name: Hash
@@ -36,11 +37,11 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Install deps
-      run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev libwayland-dev libxkbcommon-dev
+      run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev libwayland-dev libxkbcommon-dev pkg-config autoconf automake libtool
     - name: Configure
-      run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=/usr/local/share/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-linux -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
+      run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE="$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-linux -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
     - name: Build
-      run: cmake --build build --config ${{ env.BUILD_TYPE }}
+      run: cmake --build build --config ${{ env.BUILD_TYPE }} -j"$(nproc)"
     - name: Hash
       run: sha256sum build/Hyperion > build/SHA256.txt && cat build/SHA256.txt
     - name: Upload
@@ -55,10 +56,22 @@ jobs:
     runs-on: macos-latest
     steps:
     - uses: actions/checkout@v4
+    - name: Set up vcpkg
+      run: |
+        if [ -n "$VCPKG_INSTALLATION_ROOT" ] && [ -f "$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" ]; then
+          VCPKG_ROOT_DIR="$VCPKG_INSTALLATION_ROOT"
+        else
+          VCPKG_ROOT_DIR="$RUNNER_TEMP/vcpkg"
+          git clone https://github.com/microsoft/vcpkg "$VCPKG_ROOT_DIR"
+        fi
+        if [ ! -x "$VCPKG_ROOT_DIR/vcpkg" ]; then
+          "$VCPKG_ROOT_DIR/bootstrap-vcpkg.sh" -disableMetrics
+        fi
+        echo "VCPKG_ROOT_DIR=$VCPKG_ROOT_DIR" >> "$GITHUB_ENV"
     - name: Configure
-      run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=/usr/local/share/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=arm64-osx -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
+      run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT_DIR/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=arm64-osx -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
     - name: Build
-      run: cmake --build build --config ${{ env.BUILD_TYPE }}
+      run: cmake --build build --config ${{ env.BUILD_TYPE }} -j"$(sysctl -n hw.ncpu)"
     - name: Hash
       run: shasum -a 256 build/Hyperion > build/SHA256.txt && cat build/SHA256.txt
     - name: Upload
