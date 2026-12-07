@@ -68,6 +68,8 @@ std::string DecompType::to_string() const {
         if (!inner) return "void[]";
         return fmt::format("{}[{}]", inner->to_string(), array_count);
     }
+    case DTypeKind::Struct:
+        return struct_name.empty() ? "struct" : struct_name;
     }
     return "int64_t";
 }

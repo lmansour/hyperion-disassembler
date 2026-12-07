@@ -247,10 +247,10 @@ bool InstrumentationBreakpoints::update_bp_list() {
 #else
 
 InstrumentationBreakpoints::~InstrumentationBreakpoints() {}
-bool InstrumentationBreakpoints::install(HANDLE process, u32 pid) { return false; }
+bool InstrumentationBreakpoints::install(HANDLE /*process*/, u32 /*pid*/) { return false; }
 void InstrumentationBreakpoints::uninstall() {}
-bool InstrumentationBreakpoints::add_breakpoint(va_t addr) { return false; }
-bool InstrumentationBreakpoints::remove_breakpoint(va_t addr) { return false; }
+bool InstrumentationBreakpoints::add_breakpoint(va_t /*addr*/) { return false; }
+bool InstrumentationBreakpoints::remove_breakpoint(va_t /*addr*/) { return false; }
 bool InstrumentationBreakpoints::check_hit() { return false; }
 void InstrumentationBreakpoints::resume() {}
 bool InstrumentationBreakpoints::write_shellcode() { return false; }
