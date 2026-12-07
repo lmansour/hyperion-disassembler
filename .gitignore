@@ -36,3 +36,5 @@ vcpkg-configuration.json
 hyperion_recent.txt
 hyperion_settings.ini
 hyperion_keybinds.ini
+# runtime logs
+*.log
