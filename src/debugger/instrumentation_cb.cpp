@@ -247,13 +247,14 @@ bool InstrumentationBreakpoints::update_bp_list() {
 #else
 
 InstrumentationBreakpoints::~InstrumentationBreakpoints() {}
-bool InstrumentationBreakpoints::install(HANDLE process, u32 pid) { return false; }
+bool InstrumentationBreakpoints::install(HANDLE /*process*/, u32 /*pid*/) { return false; }
 void InstrumentationBreakpoints::uninstall() {}
-bool InstrumentationBreakpoints::add_breakpoint(va_t addr) { return false; }
-bool InstrumentationBreakpoints::remove_breakpoint(va_t addr) { return false; }
-va_t InstrumentationBreakpoints::poll_hit() { return 0; }
-bool InstrumentationBreakpoints::alloc_and_write_shellcode() { return false; }
-bool InstrumentationBreakpoints::set_peb_callback() { return false; }
+bool InstrumentationBreakpoints::add_breakpoint(va_t /*addr*/) { return false; }
+bool InstrumentationBreakpoints::remove_breakpoint(va_t /*addr*/) { return false; }
+bool InstrumentationBreakpoints::check_hit() { return false; }
+void InstrumentationBreakpoints::resume() {}
+bool InstrumentationBreakpoints::write_shellcode() { return false; }
+bool InstrumentationBreakpoints::patch_peb_callback() { return false; }
 bool InstrumentationBreakpoints::update_bp_list() { return false; }
 
 #endif

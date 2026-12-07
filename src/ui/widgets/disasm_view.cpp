@@ -5,6 +5,7 @@
 #include "ui/fonts.h"
 #include <fmt/format.h>
 #include <algorithm>
+#include <cstring>
 
 namespace hype {
 

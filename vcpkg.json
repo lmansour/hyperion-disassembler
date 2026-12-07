@@ -8,7 +8,10 @@
     },
     "glfw3",
     "zydis",
-    "capstone",
+    {
+      "name": "capstone",
+      "features": ["arm", "arm64", "mips", "ppc"]
+    },
     "spdlog",
     "fmt",
     "zlib",

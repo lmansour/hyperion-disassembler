@@ -197,7 +197,6 @@ inline void apply_theme_midnight() {
     ImVec4 surface  = {0.09f, 0.09f, 0.13f, 1.0f};
     ImVec4 border   = {0.14f, 0.14f, 0.19f, 1.0f};
     ImVec4 accent   = {0.55f, 0.35f, 0.85f, 1.0f};
-    ImVec4 accent_h = {0.65f, 0.45f, 0.95f, 1.0f};
     ImVec4 text     = {0.85f, 0.85f, 0.90f, 1.0f};
     ImVec4 text_dim = {0.42f, 0.42f, 0.50f, 1.0f};
 

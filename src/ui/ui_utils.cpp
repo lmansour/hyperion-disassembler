@@ -35,7 +35,7 @@ std::filesystem::path get_exe_directory() {
 #endif
 }
 
-std::string open_file_dialog(const std::string& title, const std::string& filter) {
+std::string open_file_dialog(const std::string& title, [[maybe_unused]] const std::string& filter) {
 #ifdef _WIN32
     char path[MAX_PATH] = {};
     OPENFILENAMEA ofn{};
@@ -91,7 +91,7 @@ std::string open_file_dialog(const std::string& title, const std::string& filter
     return {};
 }
 
-std::string save_file_dialog(const std::string& title, const std::string& filter, const std::string& default_ext) {
+std::string save_file_dialog(const std::string& title, [[maybe_unused]] const std::string& filter, [[maybe_unused]] const std::string& default_ext) {
 #ifdef _WIN32
     char path[MAX_PATH] = {};
     OPENFILENAMEA ofn{};
