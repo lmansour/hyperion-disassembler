@@ -189,7 +189,7 @@ void McpServer::handle_message(const std::string& msg) {
         } else if (tool == "open_binary") {
             std::string path = req["params"]["arguments"]["path"];
             try {
-                auto* prev_img = app_.get_image();
+                const PEImage* prev_img = app_.get_image();
                 app_.open_file(path.c_str());
                 app_.wait_for_analysis();
                 // open_file replaces the image only on success; otherwise report the failure

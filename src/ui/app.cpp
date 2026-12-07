@@ -348,7 +348,7 @@ void App::open_file(const char* path) {
         result = elf_loader_.load(path);
     } else if (magic == 0xFEEDFACE || magic == 0xFEEDFACF || 
                magic == 0xCEFAEDFE || magic == 0xCFAFFEED ||
-               magic == 0xBEBAFECA || magic == 0xCAFEBABE) { // + universal (fat) binaries
+               magic == 0xBEBAFECA || magic == 0xCAFEBABE) { // fat headers are big-endian, so either byte order can appear
         out_.log("Detected Mach-O binary (macOS)");
         result = macho_loader_.load(path);
     } else {

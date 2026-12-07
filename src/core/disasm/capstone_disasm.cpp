@@ -58,7 +58,7 @@ void CapstoneDisasm::set_arch(Arch arch) {
     impl_->open = (err == CS_ERR_OK);
     if (!impl_->open)
         spdlog::error("capstone: cs_open failed for arch {} ({}). Is this architecture enabled in the capstone build?",
-                      (int)cs_a, cs_strerror(err));
+                      static_cast<int>(cs_a), cs_strerror(err));
     if (impl_->open)
         cs_option(impl_->handle, CS_OPT_DETAIL, CS_OPT_ON);
 }
