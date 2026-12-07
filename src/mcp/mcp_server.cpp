@@ -27,6 +27,8 @@ void McpServer::run_stdio() {
 void McpServer::handle_message(const std::string& msg) {
     auto req = json::parse(msg);
     if (!req.contains("method")) return;
+    // JSON-RPC notifications (no id) must never receive a response
+    if (!req.contains("id")) return;
 
     std::string method = req["method"];
     json res = {
@@ -42,7 +44,7 @@ void McpServer::handle_message(const std::string& msg) {
                 {"version", "0.1.0"}
             }},
             {"capabilities", {
-                {"tools", {}}
+                {"tools", json::object()}
             }}
         };
     } else if (method == "tools/list") {
@@ -187,8 +189,15 @@ void McpServer::handle_message(const std::string& msg) {
         } else if (tool == "open_binary") {
             std::string path = req["params"]["arguments"]["path"];
             try {
+                auto* prev_img = app_.get_image();
                 app_.open_file(path.c_str());
-                res["result"] = {{"content", {{{"type", "text"}, {"text", "File opened successfully."}}}}};
+                app_.wait_for_analysis();
+                // open_file replaces the image only on success; otherwise report the failure
+                if (!app_.get_image() || app_.get_image() == prev_img) {
+                    res["result"] = {{"content", {{{"type", "text"}, {"text", "Error: failed to load " + path + " (unsupported or malformed file)."}}}}, {"isError", true}};
+                } else {
+                    res["result"] = {{"content", {{{"type", "text"}, {"text", "File opened successfully."}}}}};
+                }
             } catch (const std::exception& e) {
                 res["result"] = {{"content", {{{"type", "text"}, {"text", std::string("Error: ") + e.what()}}}}};
             }

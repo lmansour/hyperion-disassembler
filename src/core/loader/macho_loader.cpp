@@ -12,8 +12,9 @@ constexpr u32 MH_MAGIC_32    = 0xFEEDFACE;
 constexpr u32 MH_MAGIC_64    = 0xFEEDFACF;
 constexpr u32 MH_CIGAM_32    = 0xCEFAEDFE;
 constexpr u32 MH_CIGAM_64    = 0xCFFAEDFE;
-constexpr u32 FAT_MAGIC      = 0xBEBAFECA;
-constexpr u32 FAT_CIGAM      = 0xCAFEBABE;
+// Fat headers are big-endian on disk: read on a little-endian host they appear as FAT_CIGAM and need swapping.
+constexpr u32 FAT_MAGIC      = 0xCAFEBABE;
+constexpr u32 FAT_CIGAM      = 0xBEBAFECA;
 
 constexpr u32 CPU_TYPE_X86     = 0x00000007;
 constexpr u32 CPU_TYPE_X86_64  = 0x01000007;

@@ -7,6 +7,8 @@
 #endif
 #ifdef _WIN32
 #include <windows.h>
+#else
+using HANDLE = void*;
 #endif
 
 namespace hype {

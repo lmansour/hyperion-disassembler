@@ -52,6 +52,12 @@ public:
     // Headless/MCP API
     void open_file(const char* path);
     bool is_busy() const { return busy_; }
+    // Headless mode has no frame loop to pick up analysis completion; block until it's done.
+    void wait_for_analysis() {
+        while (busy_ && !analysis_done_.load())
+            std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        if (analysis_done_.exchange(false)) busy_ = false;
+    }
     Analyzer* get_analyzer() const { return analyzer_.get(); }
     PEImage* get_image() const { return img_.get(); }
     Database& get_database() { return database_; }

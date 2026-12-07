@@ -84,6 +84,7 @@ void DebuggerPanel::render_attach_dialog() {
                 if (engine_.attach(pid, mode)) {
                     show_attach_ = false;
                     // auto-open the binary
+#ifdef _WIN32
                     if (open_cb_) {
                         char path[MAX_PATH] = {};
                         HANDLE hp = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
@@ -94,6 +95,7 @@ void DebuggerPanel::render_attach_dialog() {
                         }
                         if (path[0]) open_cb_(path);
                     }
+#endif
                 }
             }
         }
